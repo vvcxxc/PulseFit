@@ -1,0 +1,23 @@
+.exercise-progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.exercise-status-completed {
+  color: #16a34a;
+}
+
+.exercise-status-current {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.exercise-status-skipped {
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.exercise-status-pending {
+  color: #475569;
+}

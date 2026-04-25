@@ -1,0 +1,77 @@
+<view class="page {{pageTransitionClass}}" style="{{_hidden ? 'visibility:hidden' : ''}}">
+  <view class="page-main page-main-with-sticky-actions">
+    <view wx:if="{{exerciseProgress.length > 0}}" class="exercise-progress">
+      <block wx:for="{{exerciseProgress}}" wx:key="index">
+        <view class="progress-step {{item.status}}">
+          <view class="progress-dot"></view>
+        </view>
+      </block>
+    </view>
+
+    <view wx:if="{{exercise}}" class="{{exerciseTransitionClass}}">
+      <view class="hero">
+        <view class="title">{{exercise.displayName}}</view>
+        <view class="subtitle">{{texts.setProgress}} {{currentSetNumber}} / {{exercise.targetSets}}</view>
+      </view>
+
+      <view class="card">
+        <view class="list-item">{{texts.targetReps}}: {{exercise.targetRepMin}}-{{exercise.targetRepMax}}</view>
+        <view class="list-item">{{texts.suggestedWeight}}: {{exercise.displaySuggestedWeight}}</view>
+        <view class="list-item" wx:if="{{exercise.displayDifficultyLevel}}">{{texts.difficultyLevel}}: {{exercise.displayDifficultyLevel}}</view>
+        <view class="list-item">{{texts.restStrategy}}: {{exercise.displayRestStrategy}}</view>
+        <view class="list-item">{{texts.restSeconds}}: {{exercise.restSeconds}}s</view>
+        <view class="list-item" wx:if="{{exercise.displayInstructionSummary}}">
+          <view>{{texts.instructionSummary}}</view>
+          <view class="muted">{{exercise.displayInstructionSummary}}</view>
+        </view>
+      </view>
+
+      <view wx:if="{{!started}}" class="card pre-start-card">
+        <view class="section-title">{{texts.preStartTitle}}</view>
+        <view class="muted">{{texts.preStartHint}}</view>
+      </view>
+
+      <view class="card" wx:if="{{painFlag && (substitutionLoading || substitutions.length > 0)}}">
+        <view class="section-title">{{texts.substitutionTitle}}</view>
+        <view class="muted">{{texts.substitutionHint}}</view>
+        <view wx:if="{{substitutionLoading}}" class="muted">{{commonText.loading}}...</view>
+        <block wx:for="{{substitutions}}" wx:key="exerciseId">
+          <view class="list-item">
+            <view>{{item.displayName}}</view>
+            <view class="muted">{{item.displayReason}}</view>
+            <button class="ghost-btn" size="mini" data-exercise-id="{{item.exerciseId}}" data-name="{{item.name}}" bindtap="replaceExercise">{{texts.replaceAction}}</button>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <action-bar wx:if="{{exercise}}">
+    <view class="button-grid">
+      <button wx:if="{{!started}}" class="primary-btn" bindtap="startSet">{{texts.startSet}}</button>
+      <button wx:else class="primary-btn" loading="{{saving}}" bindtap="openRecordModal">{{texts.completeSet}}</button>
+      <button class="secondary-btn" loading="{{saving}}" bindtap="skipExercise">{{texts.skipExercise}}</button>
+    </view>
+  </action-bar>
+
+  <set-record-modal
+    visible="{{recordModalVisible}}"
+    title="{{texts.recordTitle}}"
+    tip="{{texts.recordTip}}"
+    reps-label="{{texts.actualReps}}"
+    weight-label="{{texts.actualWeight}}"
+    effort-label="{{texts.effort}}"
+    pain-label="{{texts.painFlag}}"
+    confirm-text="{{texts.recordConfirm}}"
+    cancel-text="{{texts.recordCancel}}"
+    reps="{{actualReps}}"
+    weight="{{actualWeightKg}}"
+    effort="{{effortLabel}}"
+    pain="{{painFlag}}"
+    effort-options="{{texts.effortOptions}}"
+    current-effort-display="{{currentEffortLabel}}"
+    bind:fieldchange="onModalFieldChange"
+    bind:confirm="onModalConfirm"
+    bind:cancel="onModalCancel"
+  />
+</view>

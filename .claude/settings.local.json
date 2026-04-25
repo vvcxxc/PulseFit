@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet --version)",
+      "Bash(winget --version)",
+      "Bash(where dotnet *)",
+      "Bash(powershell -Command \"winget --version\")",
+      "Bash(powershell -Command \"winget search Microsoft.DotNet.SDK\")",
+      "Bash(powershell -Command \"winget install Microsoft.DotNet.SDK.10 --accept-package-agreements --accept-source-agreements\")",
+      "Bash(export PATH=\"/c/Program Files/dotnet:$PATH\")",
+      "Bash(dotnet restore *)",
+      "Bash(dotnet build *)",
+      "Bash(powershell -Command \"dotnet watch --project backend run\")",
+      "Bash(powershell -Command \"Get-Service -Name 'MySQL*' 2>&1; netstat -an | Select-String ':3306'\")",
+      "Bash(powershell -Command \"mysql --version 2>&1\")",
+      "Bash(powershell -Command 'Get-Service | Where-Object { $_.Name -like '\\\\''*sql*'\\\\'' -or $_.Name -like '\\\\''*maria*'\\\\'' } | Format-Table Name,Status')",
+      "Bash(powershell -Command \"winget search MySQL\")",
+      "Bash(powershell -Command \"winget install Oracle.MySQL --accept-package-agreements --accept-source-agreements\")",
+      "Bash(powershell -Command \"Get-Service -Name 'MySQL*' | Format-Table Name,Status,StartType\")",
+      "Bash(powershell -Command 'Get-Service | Where-Object { $_.DisplayName -like '\\\\''*MySQL*'\\\\'' -or $_.Name -like '\\\\''*MySQL*'\\\\'' } | Format-Table Name,DisplayName,Status,StartType')",
+      "Bash(powershell -Command 'Get-ChildItem '\\\\''C:\\\\Program Files\\\\MySQL'\\\\'' -ErrorAction SilentlyContinue | Format-Table Name; Get-ChildItem '\\\\''C:\\\\Program Files \\(x86\\)\\\\MySQL'\\\\'' -ErrorAction SilentlyContinue | Format-Table Name; $env:Path -split '\\\\'';'\\\\'' | Where-Object { $_ -like '\\\\''*mysql*'\\\\'' }')",
+      "Bash(powershell -Command \"& 'C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.4\\\\bin\\\\mysqld.exe' --initialize-insecure --console\")",
+      "Bash(powershell -Command \"Start-Process -FilePath 'C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.4\\\\bin\\\\mysqld.exe' -ArgumentList '--initialize-insecure','--console' -Verb RunAs -Wait\")",
+      "Bash(powershell -Command \"Start-Process -FilePath 'C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.4\\\\bin\\\\mysqld.exe' -ArgumentList '--install','MySQL84' -Verb RunAs -Wait\")",
+      "Bash(powershell -Command \"Start-Process -FilePath 'net' -ArgumentList 'start','MySQL84' -Verb RunAs -Wait\")",
+      "Bash(powershell -Command \"Get-Service MySQL84 | Format-Table Name,Status\")",
+      "Bash(\"/c/Program Files/MySQL/MySQL Server 8.4/bin/mysql.exe\" -u root --skip-password -e \"ALTER USER 'root'@'localhost' IDENTIFIED BY '123456'; FLUSH PRIVILEGES;\")",
+      "Bash(\"/c/Program Files/MySQL/MySQL Server 8.4/bin/mysql.exe\" -u root -p123456 -e \"SELECT 'MySQL OK' AS status;\")",
+      "Bash(dotnet run *)",
+      "Bash(curl -s http://localhost:5145/health)",
+      "Bash(curl -s http://localhost:5099/health)",
+      "Bash(curl -s -X POST http://localhost:5099/api/auth/wechat-login -H \"Content-Type: application/json\" -d '{\"code\":\"test123\"}')",
+      "Bash(xargs grep *)"
+    ]
+  }
+}

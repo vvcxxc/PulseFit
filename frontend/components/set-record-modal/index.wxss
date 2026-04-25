@@ -1,0 +1,105 @@
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-container {
+  width: 620rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 40rpx 32rpx 32rpx;
+  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.18);
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8rpx;
+}
+
+.modal-tip {
+  font-size: 24rpx;
+  color: #64748b;
+  margin-bottom: 24rpx;
+  line-height: 1.5;
+}
+
+.modal-field {
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.modal-field:last-of-type {
+  border-bottom: none;
+}
+
+.modal-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-label {
+  font-size: 28rpx;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.modal-input {
+  width: 200rpx;
+  text-align: right;
+  font-size: 28rpx;
+  color: #1a56db;
+}
+
+.modal-picker-value {
+  font-size: 28rpx;
+  color: #1a56db;
+  text-align: right;
+}
+
+.modal-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 28rpx;
+  color: #0f172a;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 32rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+}
+
+.modal-btn-cancel {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.modal-btn-confirm {
+  background: #1d4ed8;
+  color: #ffffff;
+}

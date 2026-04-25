@@ -1,0 +1,26 @@
+<view class="page {{pageTransitionClass}}">
+  <view class="page-main page-main-with-sticky-actions">
+    <view class="hero">
+      <view class="title">{{cardTitle || texts.title}}</view>
+      <view class="subtitle">{{cardSubtitle || texts.subtitle}}</view>
+    </view>
+
+    <view class="card">
+      <view class="list-item">{{texts.item1}}</view>
+      <view class="list-item">{{texts.item2}}</view>
+      <view class="list-item">{{texts.item3}}</view>
+      <view class="list-item">
+        <view class="list-row">
+          <text>{{texts.actualDuration}}</text>
+          <input type="number" value="{{durationMinutes}}" bindinput="onDurationChange" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <action-bar>
+    <view class="button-group">
+      <button class="primary-btn" loading="{{saving}}" bindtap="goSummary">{{completeLabel || texts.complete}}</button>
+    </view>
+  </action-bar>
+</view>

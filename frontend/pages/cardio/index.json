@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "有氧",
+  "usingComponents": {
+    "action-bar": "/components/action-bar/index"
+  }
+}

@@ -1,0 +1,25 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Frontend
+frontend/node_modules/
+frontend/miniprogram_npm/
+
+# WeChat Mini Program local files
+frontend/project.private.config.json
+frontend/*.private.config.json
+
+# Backend
+backend/bin/
+backend/obj/
+backend/.build-verify/
+
+# Secrets / env
+*.env
+*.local

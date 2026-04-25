@@ -1,0 +1,23 @@
+<view class="page {{pageTransitionClass}}">
+  <view class="page-main page-main-with-sticky-actions">
+    <view class="card">
+      <view class="section-title">{{texts.title}}</view>
+      <view wx:if="{{steps.length > 0}}" class="muted">{{texts.progress}} {{completedCount}} / {{steps.length}}</view>
+      <block wx:for="{{steps}}" wx:key="id">
+        <view class="list-item">
+          <view class="list-row">
+            <text style="flex: 1;">{{item.label}}</text>
+            <button wx:if="{{!item.completed}}" class="ghost-btn" size="mini" data-id="{{item.id}}" bindtap="completeStep">{{texts.markDone}}</button>
+            <text wx:else class="muted">{{texts.done}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <action-bar>
+    <view class="button-group">
+      <button class="primary-btn" bindtap="completeWarmup">{{texts.enterWorkout}}</button>
+    </view>
+  </action-bar>
+</view>

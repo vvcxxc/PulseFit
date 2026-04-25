@@ -1,0 +1,43 @@
+.exercise-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 16rpx 24rpx;
+}
+
+.progress-step {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #e2e8f0;
+  transition: all 0.2s;
+}
+
+.progress-step.completed .progress-dot {
+  background: #1a56db;
+}
+
+.progress-step.current .progress-dot {
+  width: 24rpx;
+  height: 24rpx;
+  background: #1a56db;
+  box-shadow: 0 0 0 6rpx rgba(26, 86, 219, 0.2);
+}
+
+.progress-step.pending .progress-dot {
+  background: #e2e8f0;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}

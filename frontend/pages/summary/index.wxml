@@ -1,0 +1,37 @@
+<view class="page {{pageTransitionClass}}">
+  <view class="page-main page-main-with-sticky-actions">
+    <view class="hero">
+      <view class="title">{{texts.title}}</view>
+      <view class="subtitle">{{texts.subtitle}}</view>
+    </view>
+
+    <view wx:if="{{!session}}" class="card">
+      <view class="muted">{{texts.empty}}</view>
+    </view>
+
+    <view class="card" wx:if="{{session}}">
+      <view class="section-title">{{texts.sectionTitle}}</view>
+      <view class="list-item">{{texts.totalDurationPrefix}} {{session.summary.actualDurationMinutes}} {{texts.durationUnit}}</view>
+      <view class="list-item">{{texts.completedExercisesPrefix}} {{session.completedExerciseCount}}</view>
+      <view class="list-item">{{texts.completedSetsPrefix}} {{session.completedSetCount}}</view>
+      <view wx:if="{{session.cardioBlocks.length > 0}}" class="list-item">{{texts.cardioPrefix}} {{session.cardio.completed ? commonText.done : commonText.notCompleted}}</view>
+      <view class="list-item">{{texts.nextSuggestion}}</view>
+    </view>
+
+    <view class="card" wx:if="{{progressionUpdates.length > 0}}">
+      <view class="section-title">{{texts.progressionTitle}}</view>
+      <block wx:for="{{progressionUpdates}}" wx:key="exerciseId">
+        <view class="list-item">
+          <view>{{item.displayExerciseName}}</view>
+          <view class="muted">{{item.displayAction}}{{item.displayDetail ? ' / ' : ''}}{{item.displayDetail}}</view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <action-bar>
+    <view class="button-group">
+      <button class="primary-btn" bindtap="goBack">{{texts.backToWorkout}}</button>
+    </view>
+  </action-bar>
+</view>

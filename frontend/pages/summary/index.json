@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "训练总结",
+  "usingComponents": {
+    "action-bar": "/components/action-bar/index"
+  }
+}

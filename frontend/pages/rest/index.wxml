@@ -1,0 +1,25 @@
+<view class="page {{pageTransitionClass}}">
+  <view class="page-main page-main-with-sticky-actions">
+    <view class="hero">
+      <view class="title">{{texts.title}}</view>
+      <view class="subtitle">{{texts.currentExercise}} {{exerciseName}}</view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">{{texts.strategyTitle}}</view>
+      <view class="list-item">{{texts.setProgress}} {{completedSets}} / {{targetSets}}</view>
+      <view class="countdown-shell">
+        <view class="countdown-value">{{seconds}}</view>
+        <view class="countdown-unit">s</view>
+      </view>
+      <view class="muted countdown-copy">{{texts.strategyBodyPrefix}} {{seconds}} {{texts.strategyBodySuffix}}</view>
+    </view>
+  </view>
+
+  <action-bar>
+    <view class="button-group">
+      <button wx:if="{{seconds > 0}}" class="primary-btn" bindtap="goWorkout">{{texts.skipCountdown}}</button>
+      <button wx:else class="primary-btn" bindtap="goNextSet">{{texts.nextSet}}</button>
+    </view>
+  </action-bar>
+</view>

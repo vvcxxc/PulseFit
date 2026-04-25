@@ -1,0 +1,138 @@
+.stat-grid {
+  display: flex;
+  gap: 24rpx;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1a56db;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #94a3b8;
+  margin-top: 8rpx;
+}
+
+.equipment-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+
+.equipment-tag {
+  background: #e0e7ff;
+  color: #1a56db;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+}
+
+.section-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.section-title-row .section-title {
+  margin-bottom: 0;
+}
+
+.filter-btn {
+  font-size: 26rpx;
+  color: #1a56db;
+  padding: 4rpx 16rpx;
+  border: 1rpx solid #1a56db;
+  border-radius: 8rpx;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-date {
+  font-size: 28rpx;
+  color: #334155;
+  min-width: 180rpx;
+}
+
+.history-detail {
+  flex: 1;
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.history-status {
+  font-size: 24rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.history-status.completed {
+  color: #16a34a;
+  background: #f0fdf4;
+}
+
+.history-status.in_progress {
+  color: #d97706;
+  background: #fffbeb;
+}
+
+.history-status.abandoned {
+  color: #94a3b8;
+  background: #f8fafc;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  width: 80%;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.detail-exercise-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.detail-exercise-row:last-child {
+  border-bottom: none;
+}
+
+.detail-exercise-name {
+  font-size: 28rpx;
+  color: #334155;
+}

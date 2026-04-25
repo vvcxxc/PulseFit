@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "动作执行",
+  "usingComponents": {
+    "action-bar": "/components/action-bar/index",
+    "set-record-modal": "/components/set-record-modal/index"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "PulseFit",
+  "usingComponents": {
+    "action-bar": "/components/action-bar/index"
+  }
+}

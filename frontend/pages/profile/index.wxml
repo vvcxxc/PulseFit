@@ -1,0 +1,92 @@
+<view class="page {{pageTransitionClass}}" style="{{_hidden ? 'visibility:hidden' : ''}}">
+  <view class="page-main page-main-with-sticky-actions">
+    <block wx:if="{{profile}}">
+      <view class="card">
+        <view class="section-title">{{texts.profileTitle}}</view>
+        <view class="list-item"><text>{{texts.goal}}: {{displayGoal}}</text></view>
+        <view class="list-item"><text>{{texts.experience}}: {{displayExperience}}</text></view>
+        <view class="list-item"><text>{{texts.schedule}}: {{profile.daysPerWeek}} {{texts.daysUnit}} / {{profile.sessionMinutes}} {{texts.minutesUnit}}</text></view>
+        <view class="list-item"><text>{{texts.scene}}: {{displayScene}}</text></view>
+        <view class="list-item"><text>{{texts.order}}: {{displayOrder}}</text></view>
+      </view>
+
+      <view class="card">
+        <view class="section-title">{{texts.equipmentTitle}}</view>
+        <view class="equipment-tags">
+          <block wx:for="{{equipment}}" wx:key="equipmentType">
+            <view class="equipment-tag">{{item.displayName}}</view>
+          </block>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="section-title">{{texts.statsTitle}}</view>
+        <view class="stat-grid">
+          <view class="stat-item">
+            <view class="stat-value">{{totalSessions}}</view>
+            <view class="stat-label">{{texts.totalSessions}}</view>
+          </view>
+          <view class="stat-item">
+            <view class="stat-value">{{completedSessions}}</view>
+            <view class="stat-label">{{texts.completedSessions}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="section-title-row">
+          <view class="section-title">{{texts.historyTitle}}</view>
+          <picker mode="selector" range="{{historyFilterOptions}}" range-key="label" bindchange="onHistoryFilterChange" value="{{historyFilterIndex}}">
+            <view class="filter-btn">{{historyFilterLabel}} ▾</view>
+          </picker>
+        </view>
+        <block wx:if="{{history.length > 0}}">
+          <block wx:for="{{history}}" wx:key="sessionId">
+            <view class="history-item" bindtap="viewHistoryDetail" data-session-id="{{item.sessionId}}">
+              <view class="history-date">{{item.displayDate}}</view>
+              <view class="history-detail">
+                <text>{{item.exerciseCount}} {{texts.historyExercises}}</text>
+                <text wx:if="{{item.actualDurationMinutes}}"> · {{item.actualDurationMinutes}} {{texts.historyMinUnit}}</text>
+              </view>
+              <view class="history-status {{item.status}}">{{item.displayStatus}}</view>
+            </view>
+          </block>
+        </block>
+        <view wx:else class="muted">{{texts.noHistory}}</view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="card">
+        <view class="muted">{{texts.noProfile}}</view>
+        <button class="primary-btn" style="margin-top: 24rpx;" bindtap="goOnboarding">{{texts.goOnboarding}}</button>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{historyDetailVisible}}" class="modal-overlay" bindtap="closeHistoryDetail">
+    <view class="modal-content" catchtap="">
+      <view class="section-title">{{texts.detailTitle}}</view>
+      <view wx:if="{{historyDetailLoading}}" class="muted">{{commonText.loading}}...</view>
+      <block wx:elif="{{selectedHistory}}">
+        <view class="muted" style="margin-bottom: 16rpx;">{{selectedHistory.displayDate}}</view>
+        <block wx:for="{{selectedHistory.displayExercises}}" wx:key="workoutExerciseId">
+          <view class="detail-exercise-row">
+            <text class="detail-exercise-name">{{item.displayName}}</text>
+            <text class="muted">{{item.targetSets}} x {{item.displayReps}} · {{item.displayWeight}}</text>
+          </view>
+          <view wx:if="{{item.completedSetCount > 0}}" class="muted" style="font-size: 24rpx; padding-left: 16rpx;">
+            {{texts.detailCompleted}}: {{item.completedSetCount}} / {{item.targetSets}}
+          </view>
+        </block>
+      </block>
+      <button class="secondary-btn" style="margin-top: 24rpx;" bindtap="closeHistoryDetail">{{commonText.close || texts.detailClose}}</button>
+    </view>
+  </view>
+
+  <action-bar wx:if="{{profile}}">
+    <view class="button-group">
+      <button class="primary-btn" bindtap="editProfile">{{texts.editProfile}}</button>
+    </view>
+  </action-bar>
+</view>

@@ -1,0 +1,43 @@
+<view wx:if="{{visible}}" class="modal-mask" bindtap="onMaskTap">
+  <view class="modal-container" catchtap="noop">
+    <view class="modal-title">{{title}}</view>
+    <view wx:if="{{tip}}" class="modal-tip">{{tip}}</view>
+
+    <view class="modal-field">
+      <view class="modal-field-row">
+        <text class="modal-label">{{repsLabel}}</text>
+        <input class="modal-input" type="number" value="{{reps}}" bindinput="onRepsInput" />
+      </view>
+    </view>
+
+    <view class="modal-field">
+      <view class="modal-field-row">
+        <text class="modal-label">{{weightLabel}}</text>
+        <input class="modal-input" type="digit" value="{{weight}}" bindinput="onWeightInput" placeholder="--" />
+      </view>
+    </view>
+
+    <view class="modal-field">
+      <view class="modal-field-row">
+        <text class="modal-label">{{effortLabel}}</text>
+        <picker mode="selector" range="{{effortOptions}}" range-key="label" bindchange="onEffortPick">
+          <view class="modal-picker-value">{{currentEffortDisplay}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="modal-field">
+      <checkbox-group bindchange="onPainToggle">
+        <label class="modal-checkbox-row">
+          <checkbox value="pain" checked="{{pain}}" />
+          <text>{{painLabel}}</text>
+        </label>
+      </checkbox-group>
+    </view>
+
+    <view class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" bindtap="onCancel">{{cancelText}}</button>
+      <button class="modal-btn modal-btn-confirm" bindtap="onConfirm">{{confirmText}}</button>
+    </view>
+  </view>
+</view>

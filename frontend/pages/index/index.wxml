@@ -1,0 +1,41 @@
+<view class="page {{pageTransitionClass}}" style="{{_hidden ? 'visibility:hidden' : ''}}">
+  <view class="page-main page-main-with-sticky-actions">
+    <view class="page-header">
+      <picker mode="selector" range="{{languageOptions}}" range-key="label" bindchange="onLanguageChange" value="{{languageIndex}}">
+        <button class="ghost-btn" size="mini">{{currentLanguageLabel}} ▾</button>
+      </picker>
+    </view>
+
+    <view class="hero">
+      <view class="title">{{productName}}</view>
+      <view class="subtitle">{{texts.subtitle}}</view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">{{texts.featuresTitle}}</view>
+      <block wx:for="{{features}}" wx:key="*this">
+        <view class="list-item">{{item}}</view>
+      </block>
+    </view>
+
+    <view class="card">
+      <view class="section-title">{{texts.statusTitle}}</view>
+      <view wx:if="{{!authReady && !authError}}" style="text-align: center; padding: 24rpx 0;">
+        <view class="loading-spinner"></view>
+      </view>
+      <block wx:else>
+        <view class="tag">{{texts.tagShell}}</view>
+        <view class="tag">{{texts.tagBackend}}</view>
+        <view class="list-item">{{authReady ? texts.authReady : texts.authNotReady}}</view>
+        <view wx:if="{{authError}}" class="muted">{{authError}}</view>
+      </block>
+    </view>
+  </view>
+
+  <action-bar>
+    <view class="button-group">
+      <button wx:if="{{!profileCompleted}}" class="primary-btn" bindtap="goToOnboarding">{{texts.startOnboarding}}</button>
+      <button wx:else class="primary-btn" bindtap="goToWorkout">{{texts.openWorkout}}</button>
+    </view>
+  </action-bar>
+</view>

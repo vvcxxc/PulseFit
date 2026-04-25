@@ -1,0 +1,58 @@
+<view class="page {{pageTransitionClass}}" style="{{_hidden ? 'visibility:hidden' : ''}}">
+  <view class="page-main page-main-with-sticky-actions">
+    <view class="hero">
+      <view class="title">{{texts.title}}</view>
+      <view class="subtitle" wx:if="{{workout}}">
+        {{workout.displayPrimaryGoal}} / {{workout.plannedDurationMinutes}} {{texts.durationUnit}} / {{workout.displaySessionOrder}}
+      </view>
+      <view class="subtitle" wx:else>{{texts.emptySubtitle}}</view>
+    </view>
+
+    <view wx:if="{{!workout && !emptyText}}" class="card" style="text-align: center; padding: 80rpx 0;">
+      <view class="loading-spinner"></view>
+      <view class="muted">{{texts.emptySubtitle}}</view>
+    </view>
+
+    <view wx:if="{{emptyText}}" class="card">
+      <view class="muted">{{emptyText}}</view>
+    </view>
+
+    <view wx:if="{{activeSession}}" class="card">
+      <view class="section-title">{{texts.resumeTitle}}</view>
+      <view class="list-item">{{texts.resumeProgress}}: {{activeSession.completedExerciseCount}} / {{activeSession.exerciseTotal}}</view>
+      <block wx:for="{{activeSession.displayExercises}}" wx:key="workoutExerciseId">
+        <view class="list-item exercise-progress-row">
+          <text class="exercise-status-{{item.status}}">{{item.displayName}}</text>
+          <text class="muted">{{item.completedSetCount}} / {{item.targetSets}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view wx:if="{{workout}}" class="card {{overviewTransitionClass}}">
+      <view class="section-title">{{texts.overviewTitle}}</view>
+      <view class="list-item">
+        <view class="list-row">
+          <text>{{texts.fatigueMode}}</text>
+          <picker mode="selector" range="{{fatigueModeOptions}}" range-key="label" bindchange="onFatigueModeChange">
+            <view class="picker-value">{{selectedFatigueModeLabel}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="list-item">{{workout.warmupEnabled ? texts.warmupYes : texts.warmupNo}}</view>
+      <view class="list-item">{{texts.exercises}}: {{workout.exerciseCount}}</view>
+      <block wx:for="{{workout.displayExercises}}" wx:key="workoutExerciseId">
+        <view class="list-item">
+          {{item.displayName}} / {{item.targetSets}} x {{item.targetRepMin}}-{{item.targetRepMax}}
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <action-bar wx:if="{{workout}}">
+    <view class="button-grid">
+      <button wx:if="{{activeSession}}" class="primary-btn" bindtap="continueWorkout">{{texts.continueWorkout}}</button>
+      <button wx:else class="primary-btn" loading="{{actionLoading}}" bindtap="startWorkout">{{texts.startWorkout}}</button>
+      <button class="secondary-btn" bindtap="regenerateWorkout">{{texts.regenerate}}</button>
+    </view>
+  </action-bar>
+</view>

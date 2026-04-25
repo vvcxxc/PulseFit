@@ -1,0 +1,191 @@
+<view class="page {{pageTransitionClass}}">
+  <view class="page-main page-main-with-sticky-actions">
+    <!-- Step indicator -->
+    <view class="card" style="text-align: center;">
+      <view class="section-title">{{texts.stepIndicator}} {{currentStep}} / {{totalSteps}}</view>
+      <view class="step-bar">
+        <view wx:for="{{totalSteps}}" wx:key="*this" class="step-dot {{index < currentStep ? 'step-dot-active' : ''}}"></view>
+      </view>
+    </view>
+
+    <!-- Step 1: Goal -->
+    <view wx:if="{{currentStep === 1}}" class="card">
+      <view class="section-title">{{texts.step1Title}}</view>
+      <view class="muted">{{texts.step1Subtitle}}</view>
+      <view class="list-item">
+        <view class="list-row">
+          <text>{{texts.goal}}</text>
+          <picker mode="selector" range="{{goalOptions}}" range-key="label" bindchange="onGoalChange">
+            <view class="picker-value">{{selectedGoalLabel}}</view>
+          </picker>
+        </view>
+      </view>
+    </view>
+
+    <!-- Step 2: Experience -->
+    <view wx:if="{{currentStep === 2}}" class="card">
+      <view class="section-title">{{texts.step2Title}}</view>
+      <view class="muted">{{texts.step2Subtitle}}</view>
+      <view class="list-item">
+        <view class="list-row">
+          <text>{{texts.experience}}</text>
+          <picker mode="selector" range="{{experienceOptions}}" range-key="label" bindchange="onExperienceChange">
+            <view class="picker-value">{{selectedExperienceLabel}}</view>
+          </picker>
+        </view>
+      </view>
+    </view>
+
+    <!-- Step 3: Schedule -->
+    <view wx:if="{{currentStep === 3}}" class="card">
+      <view class="section-title">{{texts.step3Title}}</view>
+      <view class="muted">{{texts.step3Subtitle}}</view>
+      <view class="list-item">
+        <view class="list-row">
+          <text>{{texts.daysPerWeek}}</text>
+          <input type="number" value="{{form.daysPerWeek}}" bindinput="onDaysChange" />
+        </view>
+      </view>
+      <view class="list-item">
+        <view class="list-row">
+          <text>{{texts.sessionMinutes}}</text>
+          <input type="number" value="{{form.sessionMinutes}}" bindinput="onMinutesChange" />
+        </view>
+      </view>
+    </view>
+
+    <!-- Step 4: Scene & Order -->
+    <view wx:if="{{currentStep === 4}}" class="card">
+      <view class="section-title">{{texts.step4Title}}</view>
+      <view class="muted">{{texts.step4Subtitle}}</view>
+      <view class="list-item">
+        <view class="list-row">
+          <text>{{texts.scene}}</text>
+          <picker mode="selector" range="{{sceneOptions}}" range-key="label" bindchange="onSceneChange">
+            <view class="picker-value">{{selectedSceneLabel}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="list-item">
+        <view class="list-row">
+          <text>{{texts.sessionOrder}}</text>
+          <picker mode="selector" range="{{sessionOrderOptions}}" range-key="label" bindchange="onSessionOrderChange">
+            <view class="picker-value">{{selectedSessionOrderLabel}}</view>
+          </picker>
+        </view>
+      </view>
+    </view>
+
+    <!-- Step 5: Equipment -->
+    <view wx:if="{{currentStep === 5}}" class="card">
+      <view class="section-title">{{texts.step5Title}}</view>
+      <view class="muted">{{texts.step5Subtitle}}</view>
+      <checkbox-group bindchange="onEquipmentChange">
+        <block wx:for="{{equipmentOptions}}" wx:key="value">
+          <label class="checkbox-row list-item">
+            <checkbox value="{{item.value}}" checked="{{equipmentCheckedMap[item.value]}}" />
+            <text>{{item.label}}</text>
+          </label>
+        </block>
+      </checkbox-group>
+    </view>
+
+    <!-- Step 6: Limitations -->
+    <view wx:if="{{currentStep === 6}}" class="card">
+      <view class="section-title">{{texts.step6Title}}</view>
+      <view class="muted">{{texts.step6Subtitle}}</view>
+      <checkbox-group bindchange="onLimitationsChange">
+        <block wx:for="{{limitationOptions}}" wx:key="value">
+          <label class="checkbox-row list-item">
+            <checkbox value="{{item.value}}" checked="{{limitationCheckedMap[item.value]}}" />
+            <text>{{item.label}}</text>
+          </label>
+        </block>
+      </checkbox-group>
+    </view>
+
+    <!-- Step 7: Focus & Cardio -->
+    <view wx:if="{{currentStep === 7}}" class="card">
+      <view class="section-title">{{texts.step7Title}}</view>
+      <view class="muted">{{texts.step7Subtitle}}</view>
+      <view class="list-item"><text class="muted">{{texts.primaryFocusLabel}}</text></view>
+      <checkbox-group bindchange="onPrimaryFocusChange">
+        <block wx:for="{{focusOptions}}" wx:key="value">
+          <label class="checkbox-row list-item">
+            <checkbox value="{{item.value}}" checked="{{primaryFocusCheckedMap[item.value]}}" />
+            <text>{{item.label}}</text>
+          </label>
+        </block>
+      </checkbox-group>
+      <view class="list-item" style="margin-top: 16rpx;"><text class="muted">{{texts.cardioPreferenceLabel}}</text></view>
+      <view class="list-item">
+        <view class="list-row">
+          <text>{{texts.cardioPreferenceLabel}}</text>
+          <picker mode="selector" range="{{cardioOptions}}" range-key="label" bindchange="onCardioChange">
+            <view class="picker-value">{{selectedCardioLabel}}</view>
+          </picker>
+        </view>
+      </view>
+    </view>
+
+    <!-- Step 8: Basic Info -->
+    <view wx:if="{{currentStep === 8}}" class="card">
+      <view class="section-title">{{texts.step8Title}}</view>
+      <view class="muted">{{texts.step8Subtitle}}</view>
+      <view class="list-item">
+        <view class="list-row">
+          <text>{{texts.genderLabel}}</text>
+          <picker mode="selector" range="{{genderOptions}}" range-key="label" bindchange="onGenderChange">
+            <view class="picker-value">{{selectedGenderLabel || texts.noneSelected}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="list-item">
+        <view class="list-row">
+          <text>{{texts.ageLabel}}</text>
+          <input type="number" value="{{form.age}}" bindinput="onAgeChange" placeholder="--" />
+        </view>
+      </view>
+      <view class="list-item">
+        <view class="list-row">
+          <text>{{texts.heightLabel}}</text>
+          <input type="digit" value="{{form.heightCm}}" bindinput="onHeightChange" placeholder="--" />
+        </view>
+      </view>
+      <view class="list-item">
+        <view class="list-row">
+          <text>{{texts.weightLabel}}</text>
+          <input type="digit" value="{{form.weightKg}}" bindinput="onWeightChange" placeholder="--" />
+        </view>
+      </view>
+    </view>
+
+    <!-- Step 9: Confirm -->
+    <view wx:if="{{currentStep === 9}}" class="card">
+      <view class="section-title">{{texts.step9Title}}</view>
+      <view class="muted">{{texts.step9Subtitle}}</view>
+      <view class="list-item"><text>{{texts.goal}}: {{selectedGoalLabel}}</text></view>
+      <view class="list-item"><text>{{texts.experience}}: {{selectedExperienceLabel}}</text></view>
+      <view class="list-item"><text>{{texts.daysPerWeek}}: {{form.daysPerWeek}}</text></view>
+      <view class="list-item"><text>{{texts.sessionMinutes}}: {{form.sessionMinutes}}</text></view>
+      <view class="list-item"><text>{{texts.scene}}: {{selectedSceneLabel}}</text></view>
+      <view class="list-item"><text>{{texts.sessionOrder}}: {{selectedSessionOrderLabel}}</text></view>
+      <view class="list-item"><text>{{texts.step5Title}}: {{selectedEquipmentSummary}}</text></view>
+      <view class="list-item"><text>{{texts.limitationsLabel}}: {{selectedLimitationSummary}}</text></view>
+      <view class="list-item"><text>{{texts.primaryFocusLabel}}: {{selectedPrimaryFocusSummary}}</text></view>
+      <view class="list-item"><text>{{texts.cardioPreferenceLabel}}: {{selectedCardioLabel}}</text></view>
+      <view wx:if="{{selectedGenderLabel}}" class="list-item"><text>{{texts.genderLabel}}: {{selectedGenderLabel}}</text></view>
+      <view wx:if="{{form.age}}" class="list-item"><text>{{texts.ageLabel}}: {{form.age}}</text></view>
+      <view wx:if="{{form.heightCm}}" class="list-item"><text>{{texts.heightLabel}}: {{form.heightCm}}</text></view>
+      <view wx:if="{{form.weightKg}}" class="list-item"><text>{{texts.weightLabel}}: {{form.weightKg}}</text></view>
+    </view>
+  </view>
+
+  <action-bar>
+    <view class="button-grid">
+      <button wx:if="{{currentStep > 1}}" class="secondary-btn" bindtap="prevStep">{{texts.prev}}</button>
+      <button wx:if="{{currentStep < totalSteps}}" class="primary-btn" bindtap="nextStep">{{texts.next}}</button>
+      <button wx:if="{{currentStep === totalSteps}}" class="primary-btn" loading="{{saving}}" bindtap="submit">{{texts.saveAndGenerate}}</button>
+    </view>
+  </action-bar>
+</view>
