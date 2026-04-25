@@ -1,0 +1,31 @@
+[
+  { "goal": "muscle_gain", "experienceLevel": "beginner", "daysPerWeek": 3, "splitType": "full_body", "dayCode": "day_a", "targetPatterns": ["horizontal_push","knee_dominant","horizontal_pull","core"], "defaultDurationMinutes": 45, "supportsPostCardio": false },
+  { "goal": "muscle_gain", "experienceLevel": "beginner", "daysPerWeek": 3, "splitType": "full_body", "dayCode": "day_b", "targetPatterns": ["vertical_push","hip_hinge","vertical_pull","glute_isolation"], "defaultDurationMinutes": 45, "supportsPostCardio": false },
+  { "goal": "muscle_gain", "experienceLevel": "beginner", "daysPerWeek": 3, "splitType": "full_body", "dayCode": "day_c", "targetPatterns": ["horizontal_push","single_leg","horizontal_pull","arm_isolation"], "defaultDurationMinutes": 45, "supportsPostCardio": false },
+
+  { "goal": "fat_loss", "experienceLevel": "beginner", "daysPerWeek": 3, "splitType": "full_body", "dayCode": "day_a", "targetPatterns": ["horizontal_push","knee_dominant","horizontal_pull","cardio"], "defaultDurationMinutes": 40, "supportsPostCardio": true },
+  { "goal": "fat_loss", "experienceLevel": "beginner", "daysPerWeek": 3, "splitType": "full_body", "dayCode": "day_b", "targetPatterns": ["vertical_push","hip_hinge","vertical_pull","cardio"], "defaultDurationMinutes": 40, "supportsPostCardio": true },
+  { "goal": "fat_loss", "experienceLevel": "beginner", "daysPerWeek": 3, "splitType": "full_body", "dayCode": "day_c", "targetPatterns": ["single_leg","horizontal_push","core","cardio"], "defaultDurationMinutes": 40, "supportsPostCardio": true },
+
+  { "goal": "endurance", "experienceLevel": "beginner", "daysPerWeek": 3, "splitType": "full_body", "dayCode": "day_a", "targetPatterns": ["cardio","horizontal_push","knee_dominant","core"], "defaultDurationMinutes": 40, "supportsPostCardio": true },
+  { "goal": "endurance", "experienceLevel": "beginner", "daysPerWeek": 3, "splitType": "full_body", "dayCode": "day_b", "targetPatterns": ["cardio","vertical_push","hip_hinge","core"], "defaultDurationMinutes": 40, "supportsPostCardio": true },
+  { "goal": "endurance", "experienceLevel": "beginner", "daysPerWeek": 3, "splitType": "full_body", "dayCode": "day_c", "targetPatterns": ["cardio","horizontal_pull","single_leg","glute_isolation"], "defaultDurationMinutes": 40, "supportsPostCardio": true },
+
+  { "goal": "maintenance", "experienceLevel": "beginner", "daysPerWeek": 3, "splitType": "full_body", "dayCode": "day_a", "targetPatterns": ["horizontal_push","knee_dominant","horizontal_pull","core"], "defaultDurationMinutes": 35, "supportsPostCardio": false },
+  { "goal": "maintenance", "experienceLevel": "beginner", "daysPerWeek": 3, "splitType": "full_body", "dayCode": "day_b", "targetPatterns": ["vertical_push","hip_hinge","vertical_pull","glute_isolation"], "defaultDurationMinutes": 35, "supportsPostCardio": false },
+
+  { "goal": "muscle_gain", "experienceLevel": "novice", "daysPerWeek": 4, "splitType": "upper_lower", "dayCode": "upper_a", "targetPatterns": ["horizontal_push","horizontal_pull","vertical_push","shoulder_isolation","arm_isolation"], "defaultDurationMinutes": 50, "supportsPostCardio": false },
+  { "goal": "muscle_gain", "experienceLevel": "novice", "daysPerWeek": 4, "splitType": "upper_lower", "dayCode": "lower_a", "targetPatterns": ["knee_dominant","hip_hinge","single_leg","glute_isolation","core"], "defaultDurationMinutes": 50, "supportsPostCardio": false },
+  { "goal": "muscle_gain", "experienceLevel": "novice", "daysPerWeek": 4, "splitType": "upper_lower", "dayCode": "upper_b", "targetPatterns": ["vertical_push","vertical_pull","horizontal_push","arm_isolation","shoulder_isolation"], "defaultDurationMinutes": 50, "supportsPostCardio": false },
+  { "goal": "muscle_gain", "experienceLevel": "novice", "daysPerWeek": 4, "splitType": "upper_lower", "dayCode": "lower_b", "targetPatterns": ["hip_hinge","knee_dominant","single_leg","glute_isolation","core"], "defaultDurationMinutes": 50, "supportsPostCardio": false },
+
+  { "goal": "fat_loss", "experienceLevel": "novice", "daysPerWeek": 4, "splitType": "upper_lower", "dayCode": "upper_a", "targetPatterns": ["horizontal_push","horizontal_pull","vertical_push","arm_isolation","cardio"], "defaultDurationMinutes": 45, "supportsPostCardio": true },
+  { "goal": "fat_loss", "experienceLevel": "novice", "daysPerWeek": 4, "splitType": "upper_lower", "dayCode": "lower_a", "targetPatterns": ["knee_dominant","hip_hinge","single_leg","glute_isolation","cardio"], "defaultDurationMinutes": 45, "supportsPostCardio": true },
+
+  { "goal": "muscle_gain", "experienceLevel": "intermediate", "daysPerWeek": 5, "splitType": "push_pull_legs", "dayCode": "push", "targetPatterns": ["horizontal_push","vertical_push","shoulder_isolation","arm_isolation"], "defaultDurationMinutes": 55, "supportsPostCardio": false },
+  { "goal": "muscle_gain", "experienceLevel": "intermediate", "daysPerWeek": 5, "splitType": "push_pull_legs", "dayCode": "pull", "targetPatterns": ["horizontal_pull","vertical_pull","arm_isolation","hip_hinge"], "defaultDurationMinutes": 55, "supportsPostCardio": false },
+  { "goal": "muscle_gain", "experienceLevel": "intermediate", "daysPerWeek": 5, "splitType": "push_pull_legs", "dayCode": "legs", "targetPatterns": ["knee_dominant","hip_hinge","single_leg","glute_isolation","core"], "defaultDurationMinutes": 55, "supportsPostCardio": false },
+
+  { "goal": "fat_loss", "experienceLevel": "intermediate", "daysPerWeek": 5, "splitType": "push_pull_legs", "dayCode": "push", "targetPatterns": ["horizontal_push","vertical_push","shoulder_isolation","cardio"], "defaultDurationMinutes": 50, "supportsPostCardio": true },
+  { "goal": "fat_loss", "experienceLevel": "intermediate", "daysPerWeek": 5, "splitType": "push_pull_legs", "dayCode": "pull", "targetPatterns": ["horizontal_pull","vertical_pull","arm_isolation","cardio"], "defaultDurationMinutes": 50, "supportsPostCardio": true }
+]

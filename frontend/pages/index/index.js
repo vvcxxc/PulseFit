@@ -1,12 +1,19 @@
 const app = getApp();
 const { request } = require("../../utils/request");
 const { getLocale, setLocale, t, common } = require("../../utils/i18n");
+const { getMode, setMode } = require("../../utils/local-mode");
 const { hideAndNavigate, hideAndSwitchTab, playPageEnter, queuePageTransition } = require("../../utils/page-transition");
 
 const _locale = getLocale();
 const _texts = t("index", _locale);
 const _langIdx = _locale === "en" ? 1 : 0;
 const _langOptions = [{ label: "中文", value: "zh" }, { label: "English", value: "en" }];
+const _mode = getMode();
+const _modeOptions = [
+  { label: _texts.normalMode || "常规模式", value: "normal" },
+  { label: _texts.localMode || "本地模式", value: "local" }
+];
+const _modeIdx = _mode === "local" ? 1 : 0;
 
 Page({
   data: {
@@ -21,7 +28,10 @@ Page({
     profileCompleted: false,
     languageOptions: _langOptions,
     languageIndex: _langIdx,
-    currentLanguageLabel: _langOptions[_langIdx].label
+    currentLanguageLabel: _langOptions[_langIdx].label,
+    modeOptions: _modeOptions,
+    modeIndex: _modeIdx,
+    currentModeLabel: _modeOptions[_modeIdx].label
   },
 
   onShow() {
@@ -53,6 +63,11 @@ Page({
     }
 
     const langIdx = locale === "en" ? 1 : 0;
+    const modeOptions = [
+      { label: texts.normalMode || "常规模式", value: "normal" },
+      { label: texts.localMode || "本地模式", value: "local" }
+    ];
+    const modeIdx = getMode() === "local" ? 1 : 0;
     this.setData({
       locale,
       commonText: common(locale),
@@ -61,7 +76,10 @@ Page({
       authReady: app.globalData.authReady,
       authError: app.globalData.authError,
       languageIndex: langIdx,
-      currentLanguageLabel: this.data.languageOptions[langIdx].label
+      currentLanguageLabel: this.data.languageOptions[langIdx].label,
+      modeOptions,
+      modeIndex: modeIdx,
+      currentModeLabel: modeOptions[modeIdx].label
     });
   },
 
@@ -69,6 +87,25 @@ Page({
     const selected = this.data.languageOptions[Number(e.detail.value)];
     setLocale(selected.value);
     this.applyLocale();
+  },
+
+  onModeChange(e) {
+    const selected = this.data.modeOptions[Number(e.detail.value)];
+    if (selected.value === getMode()) return;
+    const texts = this.data.texts;
+    const content = selected.value === "local"
+      ? texts.modeSwitchToLocal
+      : texts.modeSwitchToNormal;
+    wx.showModal({
+      title: texts.modeSwitchTitle,
+      content,
+      showCancel: true,
+      success: (res) => {
+        if (!res.confirm) return;
+        setMode(selected.value);
+        wx.reLaunch({ url: "/pages/index/index" });
+      }
+    });
   },
 
   goToOnboarding() {

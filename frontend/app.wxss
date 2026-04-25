@@ -22,7 +22,7 @@ page {
 }
 
 .page-main-with-sticky-actions {
-  padding-bottom: 320rpx;
+  padding-bottom: 200rpx;
 }
 
 .page-actions {

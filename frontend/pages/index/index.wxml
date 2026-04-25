@@ -1,6 +1,9 @@
 <view class="page {{pageTransitionClass}}" style="{{_hidden ? 'visibility:hidden' : ''}}">
   <view class="page-main page-main-with-sticky-actions">
     <view class="page-header">
+      <picker mode="selector" range="{{modeOptions}}" range-key="label" bindchange="onModeChange" value="{{modeIndex}}">
+        <button class="ghost-btn" size="mini">{{currentModeLabel}} ▾</button>
+      </picker>
       <picker mode="selector" range="{{languageOptions}}" range-key="label" bindchange="onLanguageChange" value="{{languageIndex}}">
         <button class="ghost-btn" size="mini">{{currentLanguageLabel}} ▾</button>
       </picker>
@@ -24,8 +27,9 @@
         <view class="loading-spinner"></view>
       </view>
       <block wx:else>
-        <view class="tag">{{texts.tagShell}}</view>
-        <view class="tag">{{texts.tagBackend}}</view>
+        <view wx:if="{{modeIndex === 1}}" class="tag" style="background:#fef3c7;color:#92400e;">{{texts.localModeTag}}</view>
+        <view wx:if="{{modeIndex === 0}}" class="tag">{{texts.tagShell}}</view>
+        <view wx:if="{{modeIndex === 0}}" class="tag">{{texts.tagBackend}}</view>
         <view class="list-item">{{authReady ? texts.authReady : texts.authNotReady}}</view>
         <view wx:if="{{authError}}" class="muted">{{authError}}</view>
       </block>

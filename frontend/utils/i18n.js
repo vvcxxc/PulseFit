@@ -245,7 +245,13 @@ const messages = {
       authReady: "\u9274\u6743\u72b6\u6001\uff1a\u5df2\u5c31\u7eea",
       authNotReady: "\u9274\u6743\u72b6\u6001\uff1a\u672a\u5c31\u7eea",
       startOnboarding: "\u5f00\u59cb\u5f15\u5bfc",
-      openWorkout: "\u6253\u5f00\u8bad\u7ec3"
+      openWorkout: "\u6253\u5f00\u8bad\u7ec3",
+      localMode: "\u672c\u5730\u6a21\u5f0f",
+      normalMode: "\u5e38\u89c4\u6a21\u5f0f",
+      localModeTag: "\u672c\u5730\u6a21\u5f0f - \u6570\u636e\u4ec5\u4fdd\u5b58\u5728\u8bbe\u5907",
+      modeSwitchTitle: "\u5207\u6362\u6a21\u5f0f",
+      modeSwitchToLocal: "\u5207\u6362\u5230\u672c\u5730\u6a21\u5f0f\u540e\uff0c\u6570\u636e\u5c06\u4fdd\u5b58\u5728\u672c\u5730\u3002\u5e94\u7528\u5c06\u91cd\u65b0\u542f\u52a8\u3002",
+      modeSwitchToNormal: "\u5207\u6362\u5230\u5e38\u89c4\u6a21\u5f0f\u540e\uff0c\u6570\u636e\u5c06\u540c\u6b65\u5230\u4e91\u7aef\u3002\u5e94\u7528\u5c06\u91cd\u65b0\u542f\u52a8\u3002"
     },
     en: {
       subtitle: "Generate structured daily workouts from user profile, equipment, and training state.",
@@ -261,7 +267,13 @@ const messages = {
       authReady: "Auth: Ready",
       authNotReady: "Auth: Not Ready",
       startOnboarding: "Start Onboarding",
-      openWorkout: "Open Workout"
+      openWorkout: "Open Workout",
+      localMode: "Local Mode",
+      normalMode: "Normal Mode",
+      localModeTag: "Local Mode - Data saved on device only",
+      modeSwitchTitle: "Switch Mode",
+      modeSwitchToLocal: "Switching to local mode. Data will be stored on device. App will restart.",
+      modeSwitchToNormal: "Switching to normal mode. Data will sync to cloud. App will restart."
     }
   },
   onboarding: {

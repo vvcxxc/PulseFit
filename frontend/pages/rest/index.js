@@ -65,6 +65,7 @@ Page({
         this.clearTimer();
         this.setData({ seconds: 0 });
         clearRestCountdown();
+        wx.vibrateShort({ type: "heavy" });
         return;
       }
 

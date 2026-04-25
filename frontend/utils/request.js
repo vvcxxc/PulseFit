@@ -1,6 +1,10 @@
 const { baseUrl } = require("./config");
+const { isLocalMode } = require("./local-mode");
+const { localRequest } = require("./local-store");
 
 function request(options) {
+  if (isLocalMode()) return localRequest(options);
+
   const token = wx.getStorageSync("token") || "";
 
   return new Promise((resolve, reject) => {

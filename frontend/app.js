@@ -1,6 +1,7 @@
 const { login } = require("./utils/auth");
 const { getLocale, t } = require("./utils/i18n");
 const { request } = require("./utils/request");
+const { isLocalMode } = require("./utils/local-mode");
 
 App({
   globalData: {
@@ -37,6 +38,15 @@ App({
     this.globalData.token = token;
     this.globalData.workoutState = workoutState;
     this.globalData.locale = locale;
+
+    if (isLocalMode()) {
+      this.globalData.token = "local-token";
+      this.globalData.authReady = true;
+      this.globalData.authError = "";
+      this._notifyAuthCallbacks();
+      this.prefetchWorkout();
+      return;
+    }
 
     try {
       const result = await login();
